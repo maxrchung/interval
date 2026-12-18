@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #0e1116;
+  --surface: #171c24;
+  --surface-subtle: #202733;
+  --surface-hover: #2a3342;
+  --border: #2e3746;
+  --text: #f3f4f6;
+  --text-muted: #9ca8b8;
+
+  --accent-work: #2dd4bf;
+  --accent-work-hover: #5eead4;
+  --accent-work-text: #062825;
+  --accent-rest: #60a5fa;
+  --accent-rest-hover: #93c5fd;
+  --accent-rest-text: #082040;
+}
+
+[data-phase="work"] {
+  --accent: var(--accent-work);
+  --accent-hover: var(--accent-work-hover);
+  --accent-text: var(--accent-work-text);
+}
+
+[data-phase="rest"] {
+  --accent: var(--accent-rest);
+  --accent-hover: var(--accent-rest-hover);
+  --accent-text: var(--accent-rest-text);
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+:where(button, input, label, a):focus-visible {
+  outline: 3px solid var(--accent, var(--accent-work));
+  outline-offset: 3px;
+}
+
+.app {
+  inline-size: min(100%, 22rem);
+  text-align: center;
+}
+
+.timer-card {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background-color: var(--surface);
+}
+
+.phase-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app[data-status="running"] .phase-label {
+  color: var(--accent);
+}
+
+.time-display {
+  font-size: clamp(3.25rem, 18vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  flex: 1 1 7rem;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: transparent;
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface-subtle);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}

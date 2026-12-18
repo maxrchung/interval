@@ -2,7 +2,7 @@
 
 The smallest useful Solid 2.0 app: `solid-js` + `@solidjs/web`, no router, no server dependencies.
 
-**Deployment contract:** `vite build` emits a purely static site — deploy `dist/client` to any static host. No server, no `start` script: Node hosts that run `npm start` after building (Firebase App Hosting, most buildpacks) need either the platform's static product or the SSR flip — see `basic`'s README. The client ships only Solid and your component.
+**Deployment contract:** `vite build` emits a purely static site — deploy `dist/client` to any static host. No server, no `start` script: hosts that run a `start` script after building (Firebase App Hosting, most buildpacks) need either the platform's static product or the SSR flip — see `basic`'s README. The client ships only Solid and your component.
 
 ## How it works
 
@@ -15,12 +15,10 @@ There is no `index.html` and no mount file. `@solidjs/vite-plugin`'s turnkey mod
 
 ## Usage
 
-Those templates dependencies are maintained via [pnpm](https://pnpm.io) via `pnpm up -Lri`.
-
-This is the reason you see a `pnpm-lock.yaml`. That being said, any package manager will work. This file can be safely be removed once you clone a template.
+Dependencies are managed with [Bun](https://bun.sh) using `bun.lock`.
 
 ```bash
-$ npm install # or pnpm install or yarn install
+bun install
 ```
 
 ### Learn more on the [Solid Website](https://solidjs.com) and come chat with us on our [Discord](https://discord.com/invite/solidjs)
@@ -29,20 +27,28 @@ $ npm install # or pnpm install or yarn install
 
 In the project directory, you can run:
 
-### `npm run dev`
+### `bun run dev`
 
-Runs the app in the development mode.<br>
+Runs the app in development mode.<br>
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-The page will reload if you make edits.<br>
+The page will reload if you make edits.
 
-### `npm run build`
+### `bun run build`
 
-Builds the static production site to `dist/client`.
+Builds the static production site to `dist/client` via `vite build` (use `bun run build` rather than `bun build` so Bun executes the package script instead of its built-in bundler).
 
-### `npm run serve`
+### `bun run serve`
 
-Serves the production build locally.
+Serves the production build locally via `vite preview`.
+
+### `bun run lint`
+
+Lints `src` with `oxlint` (including Solid 2.0 rules via `eslint-plugin-solid/configs/v2`).
+
+### `bun run format`
+
+Formats `src` with `oxfmt`.
 
 ## The `ssr` flip
 
