@@ -84,9 +84,9 @@ export default function App() {
 
   return (
     <main class="app" data-phase={phase()} data-status={status()}>
-      <div class="timer-card">
-        <p class="phase-label">{phaseLabel()}</p>
-        <p class="time-display">{formatTime(remainingMs())}</p>
+      <div class="card">
+        <p class="phase">{phaseLabel()}</p>
+        <p class="time">{formatTime(remainingMs())}</p>
         <div class="controls">
           <button type="button" class="btn btn-primary" onClick={handlePrimary}>
             {primaryLabel()}

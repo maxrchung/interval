@@ -47,7 +47,7 @@ body {
   text-align: center;
 }
 
-.timer-card {
+.card {
   display: grid;
   gap: 1.5rem;
   padding: 2rem 1.5rem;
@@ -56,7 +56,7 @@ body {
   background-color: var(--surface);
 }
 
-.phase-label {
+.phase {
   color: var(--text-muted);
   font-size: 0.875rem;
   font-weight: 600;
@@ -64,11 +64,11 @@ body {
   text-transform: uppercase;
 }
 
-.app[data-status="running"] .phase-label {
+.app[data-status="running"] .phase {
   color: var(--accent);
 }
 
-.time-display {
+.time {
   font-size: clamp(3.25rem, 18vw, 4.75rem);
   font-weight: 700;
   line-height: 1;
